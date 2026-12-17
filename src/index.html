@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月行水上 · color your night</title>
+<link rel="stylesheet" href="clock.css">
+<script src="astronomy.browser.min.js" defer></script>
+<script src="moon.js" defer></script>
+<script src="clock.js" defer></script>
+</head>
+<body>
+<main class="display">
+  <div class="scene">
+    <div class="ribbon ribbon-wide"></div>
+    <div class="ribbon ribbon-line"></div>
+    <div class="motion-lines"></div>
+    <div class="orbit">
+      <canvas class="moon" id="moon" width="512" height="512" role="img" aria-label="今日月相"></canvas>
+    </div>
+    <div class="grain"></div>
+  </div>
+  <header class="masthead">
+    <div class="wordmark">
+      <div class="wordmark-symbol" aria-hidden="true"></div>
+      <div class="wordmark-name"><span>月行水上</span><span class="wordmark-accent" lang="en">color your night</span></div>
+    </div>
+    <div class="header-line" aria-hidden="true"></div>
+  </header>
+  <section class="readout" aria-label="本地时间">
+    <div class="time-context">
+      <span id="day-kind" lang="en"></span>
+      <div class="date-line">
+        <span class="date-mark" aria-hidden="true"></span>
+        <time class="date-slot" id="date"></time>
+        <span class="weekday" id="weekday" aria-label="星期"></span>
+        <span class="period-badge" id="period"></span>
+      </div>
+    </div>
+    <div class="digits" aria-hidden="true">
+      <div class="pair" id="hours"></div>
+      <div class="separator"><i></i><i></i></div>
+      <div class="pair" id="minutes"></div>
+    </div>
+    <time class="sr-only" id="accessible-time"></time>
+  </section>
+  <footer class="controls" aria-label="时钟操作">
+    <button type="button" id="preview"><kbd>Space</kbd><span>演示翻页</span></button>
+    <button type="button" id="preview-transition"><kbd>T</kbd><span>演示切换</span></button>
+    <button type="button" id="dim" aria-pressed="false"><kbd>D</kbd><span>调暗</span></button>
+    <button type="button" id="fullscreen"><kbd>F</kbd><span>全屏</span></button>
+  </footer>
+  <div class="transition-overlay" aria-hidden="true" hidden>
+    <div class="transition-stage">
+      <div class="calendar-transition" hidden>
+        <div class="calendar-band"></div>
+        <div class="calendar-axis"></div>
+        <div class="calendar-month">
+          <div><span class="calendar-year"></span><span class="calendar-month-name"></span></div>
+          <span class="calendar-month-number"></span>
+        </div>
+        <div class="calendar-track"></div>
+      </div>
+      <div class="period-transition" hidden>
+        <div class="period-streak"></div>
+        <div class="period-ribbon"></div>
+        <div class="transition-label period-outgoing"><span></span><small lang="en"></small></div>
+        <div class="transition-label period-incoming"><span></span><small lang="en"></small></div>
+      </div>
+    </div>
+  </div>
+</main>
+<template id="card">
+  <div class="card-slot">
+    <div class="card">
+      <div class="face top settled"><span>0</span></div>
+      <div class="face bottom settled"><span>0</span></div>
+      <div class="face top outgoing" hidden><span>0</span></div>
+      <div class="face bottom incoming" hidden><span>0</span></div>
+    </div>
+  </div>
+</template>
+</body>
+</html>
